@@ -101,8 +101,8 @@ Mevcut sayfa "Uygulamanın yaptığı tek ağ isteği YouTube playlist sayfasın
 
 Thank you for reviewing Playlist URL Extractor 2.0.0.
 
-What changed since the previous submission:
-• The app no longer reads or parses web pages. Playlist data now comes exclusively from the official YouTube Data API v3 (playlistItems.list / playlists.list), called through our own server at api.salihgencer.com, which holds the API key. The app only receives video IDs and titles.
+How the app works:
+• Playlist data comes exclusively from the official YouTube Data API v3 (playlistItems.list / playlists.list), called through our own server at api.salihgencer.com, which holds the API key. The app only receives video IDs and titles.
 • It does not download, play, cache or modify any video or audio content. It only lists the public watch links of a playlist the user provides, so they can copy them or save them as a text file.
 • New original app icon (a list sheet with a chain link) and name/metadata without third-party trademarks. In-app attribution "Uses YouTube API Services. Not affiliated with YouTube or Google." plus links to the YouTube Terms of Service and Google Privacy Policy (gear menu), as required by the YouTube API Services Developer Policies.
 

@@ -8,8 +8,12 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 src="$root/docs/appstore/icon-1024.png"
 set_dir="$root/App/Assets.xcassets/AppIcon.appiconset"
 
-[ "$(sips -g pixelWidth "$src" | awk '/pixelWidth/{print $2}')" = 1024 ] || { echo "kaynak 1024 px değil: $src" >&2; exit 1; }
-[ "$(sips -g hasAlpha "$src" | awk '/hasAlpha/{print $2}')" = yes ] || { echo "kaynakta alfa kanalı yok: $src" >&2; exit 1; }
+[ -f "$src" ] || { echo "kaynak yok: $src" >&2; exit 1; }
+prop() { sips -g "$1" "$src" | awk -v k="$1" '$1 == k":" {print $2}'; }
+[ "$(prop pixelWidth)" = 1024 ] && [ "$(prop pixelHeight)" = 1024 ] || { echo "kaynak 1024x1024 değil: $src" >&2; exit 1; }
+[ "$(prop hasAlpha)" = yes ] || { echo "kaynakta alfa kanalı yok: $src" >&2; exit 1; }
+mkdir -p "$set_dir"
+[ -f "$set_dir/Contents.json" ] || { echo "Contents.json yok: $set_dir" >&2; exit 1; }
 
 for pt in 16 32 128 256 512; do
   sips -s format png -z "$pt" "$pt" "$src" --out "$set_dir/icon_${pt}x${pt}.png" >/dev/null
