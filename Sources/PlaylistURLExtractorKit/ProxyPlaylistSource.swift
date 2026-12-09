@@ -79,8 +79,10 @@ public struct ProxyPlaylistSource: PlaylistSource {
         case "RATE_LIMITED": return .rateLimited
         default: break
         }
+        // Kodsuz 404 "liste bulunamadı" DEĞİLDİR: Worker yayında değilken ya da rota başka bir servise
+        // düştüğünde de 404 gelir. Liste gerçekten yoksa Worker PLAYLIST_NOT_FOUND kodunu yollar.
         switch status {
-        case 404: return .notFound
+        case 404: return .serviceUnavailable
         case 429: return .rateLimited
         case 400..<500: return .badResponse
         default: return .serviceUnavailable

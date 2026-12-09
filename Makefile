@@ -32,8 +32,9 @@ screenshots: xcode
 			-RenderScreenshots "$(CURDIR)/docs/appstore/screenshots" -AppleLanguages "($$l)" -AppleLocale $$l; \
 	done
 
+# AppIcon setini docs/appstore/icon-1024.png'den üretir (sips)
 icon:
-	swift scripts/make_icon.swift
+	sh scripts/make_icon.sh
 
 strings:
 	python3 scripts/gen_strings.py

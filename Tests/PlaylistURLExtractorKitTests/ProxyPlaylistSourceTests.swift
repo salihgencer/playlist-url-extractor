@@ -107,6 +107,28 @@ final class ProxyPlaylistSourceTests: XCTestCase {
         }
     }
 
+    /// Worker yayında değilken aynı host'taki başka servis 404 ve kendi gövdesini döndürür
+    /// (`error` bir nesne). Bu "liste bulunamadı" değildir; kullanıcıya servis hatası gösterilir.
+    func testForeign404IsServiceUnavailableNotPlaylistNotFound() async {
+        let foreign = Data(#"{"error":{"code":"NOT_FOUND","message":"İstenen uç bulunamadı."}}"#.utf8)
+        StubURLProtocol.handler = { _ in .init(status: 404, body: foreign) }
+        do {
+            _ = try await source().fetchPage(playlistID: "PLx", pageToken: nil)
+            XCTFail("hata bekleniyordu")
+        } catch {
+            XCTAssertEqual(error as? PlaylistError, .serviceUnavailable)
+        }
+    }
+
+    /// Kodsuz ya da tanınmayan kodlu 404 (Worker'ın kendi rota 404'ü dahil) servis hatasıdır;
+    /// "liste bulunamadı" yalnız PLAYLIST_NOT_FOUND koduyla söylenir.
+    func testOnlyPlaylistNotFoundCodeMapsToNotFound() {
+        XCTAssertEqual(ProxyPlaylistSource.map(status: 404, code: "PLAYLIST_NOT_FOUND"), .notFound)
+        XCTAssertEqual(ProxyPlaylistSource.map(status: 404, code: nil), .serviceUnavailable)
+        XCTAssertEqual(ProxyPlaylistSource.map(status: 404, code: "NOT_FOUND"), .serviceUnavailable)
+        XCTAssertEqual(ProxyPlaylistSource.map(status: 500, code: "MISCONFIGURED"), .serviceUnavailable)
+    }
+
     func testTimeoutIsServiceUnavailable() {
         XCTAssertEqual(ProxyPlaylistSource.map(urlError: URLError(.timedOut)), .serviceUnavailable)
     }
