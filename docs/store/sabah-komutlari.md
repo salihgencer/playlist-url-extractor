@@ -45,7 +45,7 @@ npx wrangler rollback [version-id]     # önceki sürüme dön (ikinci ve sonrak
 npx wrangler delete                    # ilk deploy'da dönülecek sürüm yok: Worker'ı ve rotasını kaldırır
 ```
 
-`wrangler delete` sonrası yol yine kahve-fali Worker'ına düşer (bugünkü durum). Uygulama o durumda "The service is temporarily unavailable" gösterir.
+`wrangler delete` Worker ile birlikte secret'ı da siler; yeniden deploy'dan önce `secret put YT_API_KEY` tekrarlanır. `wrangler delete` sonrası yol yine kahve-fali Worker'ına düşer (bugünkü durum). Uygulama o durumda "The service is temporarily unavailable" gösterir.
 
 ### Rota: hangisi kazanır
 

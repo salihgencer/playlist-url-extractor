@@ -76,7 +76,7 @@ What it does:
 - It does not download, play, or store video or audio. There is no account, sign-in, or purchase.
 - Playlist data comes only from the official YouTube Data API v3 (playlistItems.list and playlists.list). The app does not read or parse web pages. It calls our own server at api.salihgencer.com, which holds the API key and returns only video IDs and titles.
 
-Regarding similarity to our own apps: this is the only app we have submitted with this function, and this binary has not been submitted under any other bundle ID or from any other account. Our only other Mac app is StatusAppBar, a CPU and memory monitor, which shares no code or assets with it.
+Regarding similarity to our own apps: this is the only app we have submitted with this function, and this binary has not been submitted under any other bundle ID or from any other account. Our only other Mac app is StatusAppBar, a CPU and memory monitor with a separate codebase.
 
 To test: launch the app (the popover opens on first launch), paste https://www.youtube.com/playlist?list=PLOU2XLYxmsIIAOskSyap13n9W-xOt_GP5 and press "Extract Links".
 
@@ -88,7 +88,8 @@ Thank you for taking another look.
 
 - "different binary": build 4 yüklenmiş ve sürüme bağlı olmalı.
 - "It calls our own server": Worker yayında ve curl testleri geçmiş olmalı.
-- "from any other account": Salih doğrulamalı (bu çalışma yalnız Kerim Öz takımındaki 22 uygulamaya baktı).
+- "from any other account": Salih doğrulamalı (bu çalışma yalnız Kerim Öz takımındaki 22 uygulamaya baktı). Özellikle bakılacak: `9913bd4` dönemindeki `Resources/Info.plist` bundle kimliği `com.youtube-extractor.app`, adı "YouTube URL Extractor". Bu kimlikle ya da adla başka bir hesaptan (Salih'in kendi hesabı dahil) gönderim yapıldıysa cümle yanlış olur ve Apple'ın "by you" ile "across multiple accounts" ifadeleri tam bunu kastediyor olabilir; o durumda cümleyi çıkar, durumu açıkça yaz.
+- "a separate codebase" (StatusAppBar): yerel `StatusAppBar` deposuyla dosya düzeyinde karşılaştırıldı; ortak kaynak dosyası yok, aynı adlı iki dosya (`App.swift`, `PopoverView.swift`) içerik olarak farklı. Görsel varlıklar karşılaştırılmadı.
 - "uses no third-party libraries": `Package.swift` bağımlılıksız; doğru.
 
 ## Dayandığı kanıtlar
