@@ -16,7 +16,7 @@ swift run PlaylistURLExtractorDev   # geliştirme için menü çubuğu uygulamas
 make xcode                 # xcodegen → PlaylistURLExtractor.xcodeproj (git'e girmez)
 make archive               # imzalı App Store arşivi
 make screenshots           # docs/appstore/screenshots (2880x1800, en+tr)
-make icon                  # docs/appstore/icon-1024.png + App/Assets.xcassets/AppIcon
+make icon                  # docs/appstore/icon-1024.png → App/Assets.xcassets/AppIcon (sips)
 make strings               # Localizable.xcstrings'i scripts/gen_strings.py'den üret
 make proxy-test            # Worker: typecheck + vitest + wrangler dry-run
 ```
