@@ -140,7 +140,13 @@ async function callYouTube(deps: Deps, path: string, params: Record<string, stri
   } catch {
     body = null;
   }
-  if (!res.ok) throw new UpstreamError(mapYouTubeError(res.status, body));
+  if (!res.ok) {
+    const code = mapYouTubeError(res.status, body);
+    // Teşhis için yalnız durum ve YouTube'un reason/domain alanları loglanır; anahtar ve URL loglanmaz.
+    const errors = (body as { error?: { errors?: { reason?: string; domain?: string }[] } })?.error?.errors ?? [];
+    console.warn(JSON.stringify({ upstream: path, status: res.status, code, reasons: errors.map((e) => `${e.domain ?? ""}/${e.reason ?? ""}`) }));
+    throw new UpstreamError(code);
+  }
   return body;
 }
 
